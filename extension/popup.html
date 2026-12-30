@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{font-family:system-ui,sans-serif;width:360px;margin:12px;color:#111}
+label{display:block;font-size:12px;margin-top:8px}input,select{width:100%;padding:6px;box-sizing:border-box}
+button{margin-top:10px;padding:8px 12px;cursor:pointer}pre{white-space:pre-wrap;background:#f4f4f4;padding:8px;font-size:12px}
+a{display:block;margin:4px 0;font-size:13px}.warn{color:#8a4b00;font-size:12px}
+</style></head><body>
+<h3>GoWild Receipt</h3>
+<p class="warn">Free planner. Confirm fare and peak charge on Frontier before booking.</p>
+<label>Origin <input id="origin" value="DFW" maxlength="3"></label>
+<label>Destinations, comma separated <input id="dest" value="ATL,DEN,LAS,ORD"></label>
+<label>Start date <input id="start" type="date"></label>
+<label>Days <input id="days" type="number" value="7" min="1" max="31"></label>
+<label>Trip type <select id="type"><option value="day">Day trip</option><option value="round">Round trip</option><option value="one">One way</option></select></label>
+<label>Bags + seat estimate $ <input id="extras" type="number" value="0" min="0"></label>
+<label>Parking + ground $ <input id="ground" type="number" value="20" min="0"></label>
+<label>Hotel $ <input id="hotel" type="number" value="0" min="0"></label>
+<button id="build">Build matrix + receipt</button>
+<pre id="receipt"></pre><div id="links"></div>
+<script src="popup.js"></script></body></html>

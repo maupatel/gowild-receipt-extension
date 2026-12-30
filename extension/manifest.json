@@ -1,0 +1,1 @@
+{"action":{"default_popup":"popup.html","default_title":"GoWild Receipt"},"description":"Free GoWild search matrix and true-cost receipt planner. No scraping, no account, local only.","host_permissions":[],"manifest_version":3,"name":"GoWild Receipt","permissions":["storage"],"version":"0.1.0"}
