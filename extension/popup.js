@@ -28,7 +28,13 @@ $('build').addEventListener('click', () => {
       a.target = '_blank'; a.rel = 'noopener';
       a.textContent = `${origin} to ${dest} ${fmt(d)} on Frontier`;
       links.appendChild(a);
+      if ($('type').value !== 'one') {
+        const r=document.createElement('a');
+        r.href=`https://www.flyfrontier.com/flight/search?origin=${dest}&destination=${origin}&departureDate=${fmt(d)}`;
+        r.target='_blank'; r.rel='noopener'; r.textContent=`  return ${dest} to ${origin} ${fmt(d)}`;
+        links.appendChild(r);
+      }
     }
   }
-  chrome.storage?.local.set({ lastHunt: { origin, dests, start: fmt(start), days, total } });
+  chrome.storage?.local.get(['hunts'],v=>{const hunts=[{origin,dests,start:fmt(start),days,total,at:Date.now()},...(v.hunts||[])].slice(0,10);chrome.storage.local.set({hunts,lastHunt:hunts[0]});$('saved').textContent='Saved hunts: '+hunts.map(h=>`${h.origin} ${h.start} $${h.total.toFixed(2)}`).join(' | ');});
 });
