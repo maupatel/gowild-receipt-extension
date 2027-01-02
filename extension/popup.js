@@ -1,6 +1,9 @@
 const $ = id => document.getElementById(id);
 const fmt = d => d.toISOString().slice(0, 10);
 $('start').value = fmt(new Date(Date.now() + 86400000));
+$('preset').addEventListener('change',e=>{if(!e.target.value)return;const[o,d]=e.target.value.split('|');$('origin').value=o;$('dest').value=d;});
+$('copy').addEventListener('click',()=>navigator.clipboard?.writeText($('receipt').textContent));
+const PEAK=['2027-01-01','2027-01-02','2027-01-03','2027-01-14','2027-01-15','2027-01-18'];
 $('build').addEventListener('click', () => {
   const origin = $('origin').value.trim().toUpperCase();
   const dests = $('dest').value.split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
@@ -14,7 +17,7 @@ $('build').addEventListener('click', () => {
   $('receipt').textContent =
     `Receipt: origin=${origin} | destinations=${dests.join(',')} | start=${fmt(start)} | days=${days}\n` +
     `taxes_est=$${taxEstimate.toFixed(2)} extras=$${extras} ground=$${ground} hotel=$${hotel}\n` +
-    `true_cost_est=$${total.toFixed(2)} | peak_charge=unknown_check_frontier | seat=unknown_until_search\n` +
+    `true_cost_est=$${total.toFixed(2)} | peak_dates_in_range=${Array.from({length:days},(_,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);return fmt(d)}).filter(x=>PEAK.includes(x)).join(',')||'none_known'} | peak_charge=unknown_check_frontier | seat=unknown_until_search\n` +
     `Domestic GoWild booking generally opens day before departure. Confirm on Frontier.`;
   const links = $('links'); links.innerHTML = '';
   for (const dest of dests) {
