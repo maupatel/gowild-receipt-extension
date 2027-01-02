@@ -26,13 +26,16 @@ if users ask for alerts or hosted search, and only within Frontier terms.
 - Local saved hunts, export JSON/CSV
 - Receipt check: every plan shows assumptions and unknown fields
 
-## Install developer mode
-1. Clone this repo.
-2. Chrome, Extensions, Developer mode, Load unpacked, select `extension/`.
-3. Pin GoWild Receipt, open popup, build matrix.
+## Install on Chrome, 1 minute, free
+1. Download this repo: green Code button, Download ZIP, unzip it.
+2. Open chrome://extensions in Chrome.
+3. Turn on Developer mode, top right.
+4. Click Load unpacked, select the `extension` folder inside the unzipped repo.
+5. Pin GoWild Receipt, open popup, build your matrix.
 
-Chrome Web Store launch after privacy policy, icons, screenshots, and
-terms review.
+Firefox: submitted to Mozilla Add-ons, awaiting review.
+Chrome Web Store: coming after first users prove the use case.
+Edge: registration blocked by Microsoft, support reference open.
 
 ## Roadmap
 - Content-script fare receipt on Frontier results pages you open
